@@ -1,0 +1,18 @@
+workflows:
+  android-debug:
+    name: Back Byte Android APK
+    max_build_duration: 60
+    instance_type: linux
+    environment:
+      vars:
+        ANDROID_SDK_ROOT: /opt/android-sdk
+    scripts:
+      - name: Check Java and Gradle
+        script: |
+          java -version
+          gradle --version
+      - name: Build debug APK
+        script: |
+          gradle --no-daemon assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
